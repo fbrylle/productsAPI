@@ -48,7 +48,19 @@ app.patch("/products/:id", (req, res) => {
 
   const findIndex = products.findIndex((product) => product.id === id);
   products[findIndex] = editProduct;
-  res.json(editProduct); 
+  res.json(editProduct);
+});
+
+app.delete("/products/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const findIndex = products.findIndex((product) => product.id === id);
+
+  if (findIndex > -1) {
+    products.splice(findIndex, 1);
+    res.sendStatus(200);
+  } else {
+    res.status(404).json({ error: "No data was deleted" });
+  }
 });
 
 app.listen(port, () => {
