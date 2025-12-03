@@ -11,6 +11,46 @@ app.get("/products", (req, res) => {
   res.json(products);
 });
 
+app.get("/products/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const findProduct = products.find((product) => product.id === id);
+  res.json(findProduct);
+});
+
+app.post("/products", (req, res) => {
+  const newProduct = {
+    id: products.length + 1,
+    name: req.body.name,
+    category: req.body.category,
+    price: req.body.price,
+    inStock: req.body.inStock,
+    rating: req.body.rating,
+    description: req.body.description,
+  };
+
+  products.push(newProduct);
+  res.json(newProduct);
+});
+
+app.patch("/products/:id", (req, res) => {
+  const id = req.params.id;
+  const existingProduct = products.find((product) => product.id === id);
+
+  const editProduct = {
+    id: id,
+    name: req.body.name || existingProduct.name,
+    category: req.body.category || existingProduct.category,
+    price: req.body.price || existingProduct.price,
+    inStock: req.body.inStock || existingProduct.inStock,
+    rating: req.body.rating || existingProduct.rating,
+    description: req.body.description || existingProduct.description,
+  };
+
+  const findIndex = products.findIndex((product) => product.id === id);
+  products[findIndex] = editProduct;
+  res.json(editProduct); 
+});
+
 app.listen(port, () => {
   console.log(`API running on port ${port}`);
 });
